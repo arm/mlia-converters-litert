@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright 2026, Arm Limited and/or its affiliates.
 # SPDX-License-Identifier: Apache-2.0
 [build-system]
-requires = ["hatchling", "uv-dynamic-versioning", "mlia>=0.14.0,<0.15.0"]
+requires = ["hatchling", "uv-dynamic-versioning", "mlia>=0.14.2.dev1,<0.15.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -37,6 +37,9 @@ id = "arm/litert/public"
 label = "LiteRT conversion runtime"
 python = "3.12"
 architectures = ["x86_64"]
+
+[[tool.mlia.runtime.components]]
+name = "tosa-converter-for-tflite"
 
 [tool.mlia.runtime.operations."litert/tflite-to-tosa"]
 label = "LiteRT conversion"
