@@ -3,6 +3,7 @@
 
 [build-system]
 requires = [
+    "cyclonedx-python-lib>=11,<12",
     "mlia>=0.14.2.dev1,<0.15.0",
     "hatchling==1.32.4",
     "uv-dynamic-versioning==0.14.1"
@@ -45,7 +46,7 @@ source = "uv-dynamic-versioning"
 path = "hatch_build.py"
 
 [tool.hatch.build.hooks.custom]
-path = "runtime/hatch_runtime.py"
+path = "hatch_build.py"
 
 [tool.hatch.build.targets.wheel]
 # Include implicit namespace packages under src/.
@@ -109,6 +110,7 @@ ignore_missing_imports = true
 
 [dependency-groups]
 test = [
+    "cyclonedx-python-lib>=11,<12",
     "pytest==9.1.1",
     "flaky==3.8.1",
     "pytest-cov==7.1.0",
